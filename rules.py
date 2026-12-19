@@ -11,8 +11,8 @@ from dataclasses import dataclass
 from datetime import datetime, time, timedelta
 from typing import Callable, Optional
 
-from .memory import _ordinal
-from .models import SEVERITY_ORDER, Alert, Detection, Telemetry, Track
+from memory import _ordinal
+from models import SEVERITY_ORDER, Alert, Detection, Telemetry, Track
 
 
 def cap(s: str) -> str:

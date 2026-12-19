@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from typing import Optional
 
-from .models import Detection, Track
+from models import Detection, Track
 
 ANON_MATCH_WINDOW = timedelta(minutes=10)   # same unnamed person if seen again this soon
 LOST_SIGHT = timedelta(minutes=10)          # gap after which dwell timer restarts

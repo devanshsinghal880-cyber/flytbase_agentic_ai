@@ -15,11 +15,11 @@ from typing import Optional
 
 import yaml
 
-from .index import FrameIndex
-from .memory import Memory
-from .models import Alert, Detection, Frame
-from .perception import perceive
-from .rules import RuleContext, RuleEngine
+from index import FrameIndex
+from memory import Memory
+from models import Alert, Detection, Frame
+from perception import perceive
+from rules import RuleContext, RuleEngine
 
 DEFAULT_CONFIG = Path(__file__).with_name("config.yaml")
 

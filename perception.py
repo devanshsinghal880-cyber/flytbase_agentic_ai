@@ -12,7 +12,7 @@ from __future__ import annotations
 import re
 from typing import Optional
 
-from .models import Detection, Frame
+from models import Detection, Frame
 
 COLORS = ["black", "white", "grey", "gray", "silver", "red", "blue", "green",
           "yellow", "orange", "brown", "maroon", "navy", "dark"]

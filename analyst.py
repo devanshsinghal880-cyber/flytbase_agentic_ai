@@ -19,8 +19,8 @@ from dataclasses import dataclass, field
 from datetime import datetime, time
 from typing import Optional
 
-from .models import SEVERITY_ORDER
-from .pipeline import SecurityAgent
+from models import SEVERITY_ORDER
+from pipeline import SecurityAgent
 
 
 @dataclass

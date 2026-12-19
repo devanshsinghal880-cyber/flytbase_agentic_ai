@@ -7,11 +7,11 @@ from datetime import datetime
 
 import pytest
 
-from agent.analyst import LocalAnalyst, local_summary
-from agent.models import Frame, Telemetry
-from agent.perception import parse_description
-from agent.pipeline import SecurityAgent
-from agent.simulator import generate_day, parse_text_feed
+from analyst import LocalAnalyst, local_summary
+from models import Frame, Telemetry
+from perception import parse_description
+from pipeline import SecurityAgent
+from simulator import generate_day, parse_text_feed
 
 
 def frame(fid, hhmm, desc, zone="main_gate", **tel):

@@ -17,7 +17,7 @@ import sqlite3
 from datetime import datetime
 from typing import Optional
 
-from .models import Alert, Detection, Frame
+from models import Alert, Detection, Frame
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS frames (
@@ -168,7 +168,7 @@ class FrameIndex:
         return [dict(r) for r in self.conn.execute(" ".join(sql), args)]
 
     def alerts(self, kind: Optional[str] = None, min_severity: Optional[str] = None) -> list[dict]:
-        from .models import SEVERITY_ORDER
+        from models import SEVERITY_ORDER
         rows = [dict(r) for r in self.conn.execute("SELECT * FROM alerts ORDER BY ts")]
         if kind:
             rows = [r for r in rows if r["kind"] == kind]

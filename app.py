@@ -12,10 +12,10 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from agent.analyst import LLMAnalyst, LocalAnalyst, local_summary
-from agent.models import SEVERITY_ORDER
-from agent.pipeline import SecurityAgent
-from agent.simulator import generate_day, parse_text_feed, to_text_feed
+from analyst import LLMAnalyst, LocalAnalyst, local_summary
+from models import SEVERITY_ORDER
+from pipeline import SecurityAgent
+from simulator import generate_day, parse_text_feed, to_text_feed
 
 st.set_page_config(page_title="SkyWatch · Drone Security Analyst", page_icon="🛰️",
                    layout="wide")
@@ -372,7 +372,7 @@ with tabs[6]:
         bat = st.slider("Battery %", 5, 100, 80)
         wind = st.slider("Wind m/s", 0, 25, 4)
         if st.button("Process frame", type="primary"):
-            from agent.models import Frame, Telemetry
+            from models import Frame, Telemetry
             ts = datetime.combine(last.date(), t_in)
             zz = zones[zone_in]
             fr = Frame(frame_id=max(r.frame.frame_id for r in agent.results) + 1, ts=ts,

@@ -28,16 +28,16 @@ Alternative: the `Dockerfile` runs on Hugging Face Spaces (Docker SDK, port 7860
 ## Layout
 | Path | What |
 |---|---|
-| `agent/models.py` | Telemetry, Frame, Detection, Track, Alert |
-| `agent/perception.py` | Caption → structured detections |
-| `agent/memory.py` | Re-identification, visits, dwell |
-| `agent/rules.py`, `agent/config.yaml` | 12 security/safety rules, all thresholds in YAML |
-| `agent/index.py` | SQLite frames/detections/alerts + FTS5 |
-| `agent/analyst.py` | Follow-up Q&A (LLM tool use + built-in), one-line summary |
-| `agent/simulator.py` | Simulated day + plain-text feed parser |
-| `app.py` | Streamlit dashboard |
-| `tests/` | pytest behaviour tests |
-| `docs/` | Report draft, architecture, process log, demo script |
+| `models.py` | Telemetry, Frame, Detection, Track, Alert |
+| `perception.py` | Caption → structured detections |
+| `memory.py` | Re-identification, visits, dwell |
+| `rules.py`, `config.yaml` | 12 security/safety rules, all thresholds in YAML |
+| `index.py` | SQLite frames/detections/alerts + FTS5 |
+| `analyst.py` | Follow-up Q&A (LLM tool use + built-in), one-line summary |
+| `simulator.py` | Simulated day + plain-text feed parser |
+| `app.py` | Streamlit dashboard| Streamlit dashboard |
+| `test_agent.py` | pytest behaviour tests |
+| `*.md` | Report draft, architecture, process log, demo script |
 
 ## Text feed format
 ```

@@ -20,7 +20,7 @@ from typing import Iterable, Optional
 
 import yaml
 
-from .models import Frame, Telemetry
+from models import Frame, Telemetry
 
 CONFIG = yaml.safe_load(Path(__file__).with_name("config.yaml").read_text())
 ZONES = CONFIG["property"]["zones"]
@@ -132,7 +132,7 @@ def parse_text_feed(text: str, day: date = date(2026, 12, 18)) -> list[Frame]:
         Frame 7: Time 15:00, location: back fence, battery 18% | All clear
     Lines without a time get one minute after the previous frame.
     """
-    from .perception import _find_zone
+    from perception import _find_zone
     frames, rng = [], random.Random(1)
     last = datetime(day.year, day.month, day.day, 0, 0)
     for n, raw in enumerate(l.strip() for l in text.splitlines() if l.strip()):
