@@ -1,0 +1,76 @@
+# Property + rule configuration. A property owner edits this file, not code.
+
+property:
+  name: "Greenfield Logistics Yard"
+  timezone: "Asia/Kolkata"
+  night_start: "22:00"
+  night_end: "05:00"
+  business_hours: ["07:00", "20:00"]
+  zones:
+    dock:           {x: 0,   y: 0,   label: "Drone dock",       restricted: false}
+    main_gate:      {x: 0,   y: -60, label: "Main gate",        restricted: false, entry_point: true}
+    driveway:       {x: 0,   y: -25, label: "Driveway",         restricted: false}
+    garage:         {x: 40,  y: -20, label: "Garage",           restricted: false}
+    parking_lot:    {x: -45, y: -25, label: "Parking lot",      restricted: false}
+    office:         {x: -30, y: 15,  label: "Office entrance",  restricted: false}
+    warehouse:      {x: 45,  y: 30,  label: "Warehouse",        restricted: true}
+    loading_dock:   {x: 70,  y: 10,  label: "Loading dock",     restricted: true}
+    back_fence:     {x: 10,  y: 70,  label: "Back fence",       restricted: true, perimeter: true}
+    north_perimeter: {x: -60, y: 60, label: "North perimeter",  restricted: true, perimeter: true}
+
+# Objects the owner expects. Matching vehicles never raise "unknown vehicle" alerts.
+whitelist:
+  - signature_contains: "white|van"
+    note: "Daily courier van (expected 07:00-09:30)"
+    window: ["07:00", "09:30"]
+  - signature_contains: "black|tesla"
+    note: "Owner's car"
+  - signature_contains: "forklift"
+    note: "Site equipment, lives in the warehouse"
+
+# Anything here raises an alert the moment it is seen.
+watchlist:
+  - signature_contains: "grey|sedan"
+    note: "Grey sedan reported by neighbour last week"
+
+rules:
+  loitering:
+    enabled: true
+    zones: [main_gate, back_fence, loading_dock, north_perimeter, warehouse]
+    min_dwell_seconds: 180          # 3 minutes in the same zone
+    cooldown_minutes: 30
+  night_person:
+    enabled: true
+    cooldown_minutes: 45
+  perimeter_breach:
+    enabled: true
+    actions: [climbing, jumping, cutting, crawling, breaking]
+  after_hours_vehicle:
+    enabled: true
+    cooldown_minutes: 60
+  repeat_vehicle:
+    enabled: true
+    min_visits: 2
+  restricted_parking:
+    enabled: true
+    min_dwell_seconds: 600          # 10 minutes
+  watchlist_match:
+    enabled: true
+    cooldown_minutes: 120
+  fire_smoke:
+    enabled: true
+    cooldown_minutes: 20
+  gate_open_night:
+    enabled: true
+    cooldown_minutes: 60
+  unattended_object:
+    enabled: true
+    cooldown_minutes: 60
+  low_battery:
+    enabled: true
+    threshold_pct: 25
+    cooldown_minutes: 30
+  high_wind:
+    enabled: true
+    threshold_mps: 12
+    cooldown_minutes: 30

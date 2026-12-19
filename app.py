@@ -12,7 +12,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from agent.analyst import ClaudeAnalyst, LocalAnalyst, local_summary
+from agent.analyst import LLMAnalyst, LocalAnalyst, local_summary
 from agent.models import SEVERITY_ORDER
 from agent.pipeline import SecurityAgent
 from agent.simulator import generate_day, parse_text_feed, to_text_feed
@@ -41,14 +41,22 @@ st.markdown("""
 
 
 # ------------------------------------------------------------------ state
-def api_key() -> str | None:
-    key = st.session_state.get("user_key") or os.environ.get("ANTHROPIC_API_KEY")
-    if not key:
+def _secret(name: str) -> str | None:
+    val = os.environ.get(name)
+    if not val:
         try:
-            key = st.secrets.get("ANTHROPIC_API_KEY")
+            val = st.secrets.get(name)
         except Exception:
-            key = None
-    return key or None
+            val = None
+    return val or None
+
+
+def api_key() -> str | None:
+    return st.session_state.get("user_key") or _secret("LLM_API_KEY")
+
+
+def model_id() -> str | None:
+    return st.session_state.get("user_model") or _secret("LLM_MODEL")
 
 
 def build(frames) -> None:
@@ -70,14 +78,16 @@ agent: SecurityAgent = st.session_state.agent
 def analyst():
     if st.session_state.get("analyst") is None:
         key = api_key()
-        st.session_state.analyst = ClaudeAnalyst(agent, key) if key else LocalAnalyst(agent)
+        m = model_id()
+        st.session_state.analyst = (LLMAnalyst(agent, key, m) if key and m
+                                    else LocalAnalyst(agent))
     return st.session_state.analyst
 
 
 def summary() -> str:
     if not st.session_state.get("summary"):
         a = analyst()
-        st.session_state.summary = a.summary() if isinstance(a, ClaudeAnalyst) \
+        st.session_state.summary = a.summary() if isinstance(a, LLMAnalyst) \
             else local_summary(agent)
     return st.session_state.summary
 
@@ -91,13 +101,15 @@ with st.sidebar:
     st.caption("Drone Security Analyst Agent · prototype")
     st.markdown(f"**Site:** {cfg['name']}  \n**Day:** {agent.results[0].frame.ts:%d %b %Y}"
                 if agent.results else "")
-    is_llm = isinstance(analyst(), ClaudeAnalyst)
-    st.markdown("**Analyst brain:** " + ("🟢 Claude (LLM + index tools)" if is_llm
-                                         else "🟡 Local rules (add an API key for Claude)"))
-    with st.expander("Use your own Anthropic API key"):
+    is_llm = isinstance(analyst(), LLMAnalyst)
+    st.markdown("**Analyst mode:** " + ("🟢 Language model + index tools" if is_llm
+                                        else "🟢 Built-in analyst (rules + index)"))
+    with st.expander("Connect a language model (optional)"):
         k = st.text_input("API key (kept only in this browser session)", type="password")
-        if st.button("Use key") and k:
+        mdl = st.text_input("Model id")
+        if st.button("Connect") and k and mdl:
             st.session_state.user_key = k
+            st.session_state.user_model = mdl
             st.session_state.analyst = None
             st.session_state.summary = None
             st.rerun()
@@ -114,7 +126,7 @@ with st.sidebar:
 
 # ----------------------------------------------------------------- header
 st.markdown("# Drone Security Analyst Agent")
-st.markdown(f"<div class='summary'>🧠 <b>AI summary:</b> {summary()}</div>",
+st.markdown(f"<div class='summary'>📋 <b>Shift summary:</b> {summary()}</div>",
             unsafe_allow_html=True)
 
 s = agent.stats()
@@ -316,7 +328,7 @@ with tabs[4]:
 # ------------------------------------------------------------------ chat
 with tabs[5]:
     st.caption("Ask follow-up questions. The agent answers from its memory and the frame "
-               "index; with Claude enabled it picks which index tools to call.")
+               "index; with a language model connected it picks which index tools to call.")
     ex = ["What objects were in the video?", "How many times did the blue F150 enter?",
           "Show all truck events", "What happened between 19:00 and 20:00?",
           "Any safety alerts?", "What should I do first?"]
